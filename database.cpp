@@ -141,7 +141,7 @@ bool Database::removeItem(const QString &endpoint, const QString &property)
 void Database::insertData(const Item &item, const QString &value)
 {
     qint64 timestamp = QDateTime::currentMSecsSinceEpoch();
-    bool check = item->value().isEmpty() || item->value() == UNAVAILABLE_STRING;
+    bool check = !item->text() && (item->value().isEmpty() || item->value() == UNAVAILABLE_STRING);
 
     if (item->timestamp() > timestamp || (item->value() == value && !m_trigger.contains(item->property().split('_').value(0))) || (value != UNAVAILABLE_STRING && item->value() != UNAVAILABLE_STRING && item->skip(timestamp, value.toDouble())))
     {
