@@ -162,7 +162,6 @@ void Controller::mqttReceived(const QByteArray &message, const QMqttTopicName &t
             }
 
             mqttUnsubscribe(mqttTopic("device/%1").arg(device->topic()));
-            mqttUnsubscribe(mqttTopic("fd/%1").arg(device->topic()));
             mqttUnsubscribe(mqttTopic("fd/%1/#").arg(device->topic()));
 
             device->clearTopic();
@@ -204,7 +203,6 @@ void Controller::mqttReceived(const QByteArray &message, const QMqttTopicName &t
                     if (!device->topic().isEmpty())
                     {
                         mqttUnsubscribe(mqttTopic("device/%1").arg(device->topic()));
-                        mqttUnsubscribe(mqttTopic("fd/%1").arg(device->topic()));
                         mqttUnsubscribe(mqttTopic("fd/%1/#").arg(device->topic()));
                     }
 
@@ -221,7 +219,6 @@ void Controller::mqttReceived(const QByteArray &message, const QMqttTopicName &t
             if (check)
             {
                 mqttSubscribe(mqttTopic("device/%1").arg(topic));
-                mqttSubscribe(mqttTopic("fd/%1").arg(topic));
                 mqttSubscribe(mqttTopic("fd/%1/#").arg(topic));
             }
         }
