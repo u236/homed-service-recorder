@@ -72,7 +72,7 @@ void Controller::mqttReceived(const QByteArray &message, const QMqttTopicName &t
                 const Item &item = m_database->items().value(QString("%1/%2").arg(json.value("endpoint").toString(), json.value("property").toString()));
                 QList <Database::DataRecord> dataList;
                 QList <Database::HourRecord> hourList;
-                qint64 time = QDateTime::currentMSecsSinceEpoch();
+                qint64 now = QDateTime::currentMSecsSinceEpoch();
                 bool change = json.value("change").toBool(), daily = false;
 
                 if (!item.isNull())
@@ -89,7 +89,7 @@ void Controller::mqttReceived(const QByteArray &message, const QMqttTopicName &t
                         value.append(record.value == UNAVAILABLE_STRING ? QJsonValue::Null : QJsonValue::fromVariant(record.value));
                     }
 
-                    mqttPublish(mqttTopic("recorder"), {{"id", json.value("id").toString()}, {"time", QDateTime::currentMSecsSinceEpoch() - time}, {"timestamp", timestamp}, {"value", value}});
+                    mqttPublish(mqttTopic("recorder"), {{"id", json.value("id").toString()}, {"time", QDateTime::currentMSecsSinceEpoch() - now}, {"timestamp", timestamp}, {"value", value}});
                 }
                 else if (change)
                 {
@@ -111,7 +111,7 @@ void Controller::mqttReceived(const QByteArray &message, const QMqttTopicName &t
                         value.append(hourList.at(i + 1).min.toDouble() - record.max.toDouble());
                     }
 
-                    mqttPublish(mqttTopic("recorder"), {{"id", json.value("id").toString()}, {"time", QDateTime::currentMSecsSinceEpoch() - time}, {"timestamp", timestamp}, {"value", value}, {"change", true}, {"daily", daily}});
+                    mqttPublish(mqttTopic("recorder"), {{"id", json.value("id").toString()}, {"time", QDateTime::currentMSecsSinceEpoch() - now}, {"timestamp", timestamp}, {"value", value}, {"change", true}, {"daily", daily}});
                 }
                 else
                 {
@@ -126,7 +126,7 @@ void Controller::mqttReceived(const QByteArray &message, const QMqttTopicName &t
                         max.append(record.max.toDouble());
                     }
 
-                    mqttPublish(mqttTopic("recorder"), {{"id", json.value("id").toString()}, {"time", QDateTime::currentMSecsSinceEpoch() - time}, {"timestamp", timestamp}, {"avg", avg}, {"min", min}, {"max", max}, {"daily", daily}});
+                    mqttPublish(mqttTopic("recorder"), {{"id", json.value("id").toString()}, {"time", QDateTime::currentMSecsSinceEpoch() - now}, {"timestamp", timestamp}, {"avg", avg}, {"min", min}, {"max", max}, {"daily", daily}});
                 }
 
                 break;
