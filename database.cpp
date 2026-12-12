@@ -44,13 +44,13 @@ Database::Database(QSettings *config, QObject *parent) : QObject(parent), m_time
     if (!m_days)
         m_days = 7;
 
-    logInfo << "Using database" << m_db.databaseName() << "with" << m_days << "days purge inerval";
-
     if (!m_db.open())
     {
         logWarning << "Database open error";
         return;
     }
+
+    logInfo << "Using database" << m_db.databaseName() << (data.isEmpty() ? QString("with %1 days purge interval").arg(m_days).toUtf8().constData() : "for configuration storage");
 
     if (!data.isEmpty())
     {
@@ -60,7 +60,7 @@ Database::Database(QSettings *config, QObject *parent) : QObject(parent), m_time
             return;
         }
 
-        logInfo << "Using database" << data << "for data storage";
+        logInfo << "Using database" << data << "for data storage" << QString("with %1 days purge interval").arg(m_days).toUtf8().constData();
         m_schema = "data";
     }
 
