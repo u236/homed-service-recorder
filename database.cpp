@@ -125,8 +125,8 @@ bool Database::updateItem(const QString &endpoint, const QString &property, quin
 
 bool Database::removeItem(const QString &endpoint, const QString &property)
 {
-    auto it = m_items.find(QString("%1/%2").arg(endpoint, property));
     QSqlQuery query(m_db);
+    auto it = m_items.find(QString("%1/%2").arg(endpoint, property));
 
     if (it == m_items.end() || !query.exec(QString("DELETE FROM main.item WHERE id = %1").arg(it.value()->id())))
         return false;
